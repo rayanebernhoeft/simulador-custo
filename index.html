@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Custo Efetivo</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <!-- jsPDF CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header>Simulador de Custo Efetivo</header>
+<div class="container">
+  <h2>Dados de Entrada</h2>
+  <div class="grid">
+    <div>
+      <label>Empresa</label>
+      <input type="text" id="empresa" placeholder="Empresa Teste">
+    </div>
+    <div>
+      <label>Regime</label>
+      <select id="regime">
+        <option>Doméstico</option>
+        <option>Optante Simples</option>
+        <option>Não Optante</option>
+      </select>
+    </div>
+    <div>
+      <label>Salário Base (mensal)</label>
+      <input type="number" id="salario" value="0">
+    </div>
+    <div>
+      <label>Horas Extras (mensal)</label>
+      <input type="number" id="horas" value="0">
+    </div>
+    <div>
+      <label>Outros Adicionais</label>
+      <input type="number" id="adicionais" value="0">
+    </div>
+  </div>
+  <hr>
+  <h2>Benefícios</h2>
+  <div class="grid">
+    <div>
+      <label>VA/VR</label>
+      <input type="number" id="vr" value="0">
+    </div>
+    <div>
+      <label>Vale Transporte</label>
+      <input type="number" id="vt" value="0">
+    </div>
+    <div>
+      <label>Plano de Saúde</label>
+      <input type="number" id="plano" value="0">
+    </div>
+    <div>
+      <label>Outros Benefícios</label>
+      <input type="number" id="outros" value="0">
+    </div>
+  </div>
+  <hr>
+  <h2>Alíquotas (sugestões – editáveis pelo usuário)</h2>
+  <div class="grid">
+    <div>
+      <label>FGTS (%)</label>
+      <input type="number" id="ali_fgts" value="8">
+      <div class="small">Padrão 8% (editável)</div>
+    </div>
+    <div>
+      <label>Multa FGTS (%)</label>
+      <input type="number" id="ali_multa" value="40">
+      <div class="small">Doméstico: 3,2% mensal | Outros: 40% anual (provisões 1/12)</div>
+    </div>
+    <div>
+      <label>INSS+RAT+Terceiros (%)</label>
+      <input type="number" id="ali_inss" placeholder="">
+      <div class="small">Optante Simples: apenas Anexo IV; Não Optante: varia por empresa</div>
+    </div>
+  </div>
+  <div class="btns">
+    <button onclick="calcular()">Calcular</button>
+    <button onclick="exportarPDF()">Exportar PDF</button>
+  </div>
+
+  <div class="results">
+    <div class="card" id="fluxo">Fluxo de Caixa:<br><strong>R$ 0,00</strong></div>
+    <div class="card" id="provisoes">Provisões:<br><strong>R$ 0,00</strong></div>
+    <div class="card" id="total">Custo Total:<br><strong>R$ 0,00</strong></div>
+  </div>
+
+  <h2>Detalhamento</h2>
+  <table id="tabela" style="width:100%;border-collapse:collapse;margin-top:10px">
+    <tr><th style="text-align:left;border-bottom:1px solid #eee;padding:8px">Componente</th>
+        <th style="text-align:right;border-bottom:1px solid #eee;padding:8px">Valor (R$)</th></tr>
+  </table>
+
+  <div class="small">Aviso legal: Ferramenta de estimativa. As alíquotas são sugestões; a responsabilidade por alterações é do usuário.</div>
+</div>
+<footer>Desenvolvido por Rayane Albuquerque</footer>
+<script src="assets/script.js"></script>
+</body>
+</html>
